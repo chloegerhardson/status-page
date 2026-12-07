@@ -8,19 +8,46 @@ The page shows the next maintenance window. Maintenance schedule opens the next 
 
 ## Update the page
 
+Updates are manual. The service ids are `storage`, `login`, `ondemand`, `slurm`, `rtx`, and `b200`.
+
+1. Start from the latest `main`.
+
 ```bash
-python3 update_status.py set slurm degraded
-python3 update_status.py note "Job scheduling is slower than normal. We are investigating." \
-  --title "Slow job scheduling" --services slurm --state degraded
-python3 update_status.py maintenance "Storage maintenance" \
-  --start "2026-11-18T09:00:00-05:00" --end "2026-11-18T13:00:00-05:00" \
-  --services storage,slurm
-python3 update_status.py resolve "Service is restored."
+git checkout main
+git pull
 ```
 
-`set` changes a service and does not write a note. `note` adds the newest incident entry. `resolve` moves that incident into history and sets its services back to operational.
+2. From the repo directory, run the command that matches the change.
 
-Commit `status.json` and push to `main`. The Deploy Status Page workflow regenerates `public/index.html` and publishes it.
+Change a row and leave the note alone:
+
+```bash
+python3 update_status.py set slurm degraded
+```
+
+Post the note users see. `--state` also sets those rows. Use `degraded` or `down`.
+
+```bash
+python3 update_status.py note "Job scheduling is slower than normal. We are investigating." \
+  --title "Slow job scheduling" --services slurm --state degraded
+```
+
+Publish a maintenance window. The page keeps that window and the two before it. A service inside an open window shows Maintenance.
+
+```bash
+python3 update_status.py maintenance "Storage maintenance" \
+  --start "2026-11-18T09:00:00-05:00" --end "2026-11-18T13:00:00-05:00" \
+  --services storage,slurm \
+  --text "Home, project, and scratch will be unavailable."
+```
+
+Return one service to operational. Other services on the open note stay as they are.
+
+```bash
+python3 update_status.py resolve slurm "Slurm scheduling is back to normal."
+```
+
+3. Preview the page, then commit `status.json` and push to `main`. The Deploy Status Page workflow rebuilds `public/index.html` and publishes it. The script also rewrites `public/index.html` locally for the preview.
 
 ## Preview locally
 
