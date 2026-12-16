@@ -6,6 +6,12 @@ The page shows the next maintenance window. Maintenance schedule opens the next 
 
 `status.json` currently holds a sample incident so the manual update is visible. Replace it before treating the page as live.
 
+## How a build works
+
+`status.json` is the source. `template.html` is the layout. `generate.py` reads both and writes `public/index.html`.
+
+`update_status.py` only edits `status.json`. The page people see changes after that file is committed and pushed to `main`. The Deploy Status Page workflow checks out the repo, installs Jinja2, runs `generate.py`, and GitHub Pages serves `public/`.
+
 ## Update the page
 
 Updates are manual. The service ids are `storage`, `login`, `ondemand`, `slurm`, `rtx`, and `b200`.
