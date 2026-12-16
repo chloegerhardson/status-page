@@ -64,11 +64,13 @@ python3 -m http.server 8080 -d public
 
 ## States
 
+The page shows this legend beside the grid. Hovering a status, or the banner, shows the same sentence.
+
 | State | Meaning |
 |---|---|
 | operational | A user can do the normal work of that service |
-| degraded | A user can still do some of that work |
+| degraded | A user can still do some of that work, with reduced capacity or impaired behavior |
 | down | A user cannot do that work |
-| maintenance | The service is inside a published window |
+| maintenance | The service is inside a published maintenance window |
 
 The banner is the worst state currently in effect: down, then degraded, then maintenance, then operational.

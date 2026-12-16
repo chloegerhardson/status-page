@@ -17,6 +17,18 @@ STATE_LABELS = {
     "maintenance": "Maintenance",
 }
 
+STATE_MEANINGS = {
+    "operational": "A user can do the normal work of that service",
+    "degraded": "A user can still do some of that work, with reduced capacity or impaired behavior",
+    "down": "A user cannot do that work",
+    "maintenance": "The service is inside a published maintenance window",
+}
+
+LEGEND = [
+    {"state": state, "label": STATE_LABELS[state], "meaning": STATE_MEANINGS[state]}
+    for state in ("operational", "degraded", "down", "maintenance")
+]
+
 STATE_RANK = {
     "operational": 0,
     "maintenance": 1,
@@ -158,6 +170,7 @@ def main():
             "summary": service.get("summary", ""),
             "state": state,
             "state_label": STATE_LABELS.get(state, state),
+            "state_meaning": STATE_MEANINGS.get(state, ""),
             "link_label": link_label,
             "link_href": link_href,
             "link_kind": link_kind,
@@ -263,6 +276,8 @@ def main():
     html = env.get_template("template.html").render(
         banner_state=worst,
         banner_text=banner_text,
+        banner_meaning=STATE_MEANINGS.get(worst, ""),
+        legend=LEGEND,
         show_update_link=show_update_link,
         services=rows,
         incident=incident_view,

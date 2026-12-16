@@ -90,6 +90,32 @@
     .state.degraded { color: var(--amber); }
     .state.down { color: var(--red); }
     .state.maintenance { color: var(--maint); }
+    .status-tip {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dotted currentColor;
+    }
+    .status-tip:hover::after,
+    .status-tip:focus::after {
+      content: attr(data-meaning);
+      position: absolute;
+      left: 0;
+      top: calc(100% + 0.35rem);
+      z-index: 2;
+      width: max-content;
+      max-width: 16rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.35;
+      white-space: normal;
+    }
+    .legend ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+    .legend li { display: flex; flex-direction: column; gap: 0.15rem; }
+    .legend .meaning { color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
     tr.degraded { background: #fffaf0; }
     tr.down { background: #fff7f7; }
     tr.maintenance { background: #f5f9ff; }
@@ -168,9 +194,9 @@
     <div class="mark" aria-hidden="true"></div>
     <div class="brand"><span>AICR</span><span>status</span></div>
   </header>
-  <div class="banner degraded">
-    <strong>Degraded: Slurm. Job scheduling is slower than normal. We are investigating.</strong>
-    <button type="button" class="as-link" data-open-dialog="update-dialog">Read the update</button>
+  <div class="banner operational" title="A user can do the normal work of that service">
+    <strong>All services operational</strong>
+    
   </div>
   <main>
     <div>
@@ -187,7 +213,9 @@
             
             <tr class="operational">
               <td><span class="name">Storage</span><span class="summary">Home, project, scratch</span></td>
-              <td class="state operational">Operational</td>
+              <td class="state operational">
+                <span class="status-tip" tabindex="0" data-meaning="A user can do the normal work of that service" title="A user can do the normal work of that service">Operational</span>
+              </td>
               <td>
                 
                 <a href="https://docs.aicr.ai/">Storage docs</a>
@@ -197,7 +225,9 @@
             
             <tr class="operational">
               <td><span class="name">Login</span><span class="summary">SSH login nodes</span></td>
-              <td class="state operational">Operational</td>
+              <td class="state operational">
+                <span class="status-tip" tabindex="0" data-meaning="A user can do the normal work of that service" title="A user can do the normal work of that service">Operational</span>
+              </td>
               <td>
                 
                 <a href="https://docs.aicr.ai/connecting/ssh">How to connect</a>
@@ -207,7 +237,9 @@
             
             <tr class="operational">
               <td><span class="name">Open OnDemand</span><span class="summary">Web portal, interactive apps</span></td>
-              <td class="state operational">Operational</td>
+              <td class="state operational">
+                <span class="status-tip" tabindex="0" data-meaning="A user can do the normal work of that service" title="A user can do the normal work of that service">Operational</span>
+              </td>
               <td>
                 
                 <a href="https://ood.aicr.ai/">Open OnDemand</a>
@@ -215,19 +247,23 @@
               </td>
             </tr>
             
-            <tr class="degraded">
+            <tr class="operational">
               <td><span class="name">Slurm</span><span class="summary">Job scheduler</span></td>
-              <td class="state degraded">Degraded</td>
+              <td class="state operational">
+                <span class="status-tip" tabindex="0" data-meaning="A user can do the normal work of that service" title="A user can do the normal work of that service">Operational</span>
+              </td>
               <td>
                 
-                <button type="button" class="as-link" data-open-dialog="update-dialog">Incident details</button>
+                <a href="https://docs.aicr.ai/">Job scheduling</a>
                 
               </td>
             </tr>
             
             <tr class="operational">
               <td><span class="name">RTX nodes</span><span class="summary">GPU partition</span></td>
-              <td class="state operational">Operational</td>
+              <td class="state operational">
+                <span class="status-tip" tabindex="0" data-meaning="A user can do the normal work of that service" title="A user can do the normal work of that service">Operational</span>
+              </td>
               <td>
                 
                 <a href="https://docs.aicr.ai/">GPU guide</a>
@@ -237,7 +273,9 @@
             
             <tr class="operational">
               <td><span class="name">B200 nodes</span><span class="summary">GPU partition</span></td>
-              <td class="state operational">Operational</td>
+              <td class="state operational">
+                <span class="status-tip" tabindex="0" data-meaning="A user can do the normal work of that service" title="A user can do the normal work of that service">Operational</span>
+              </td>
               <td>
                 
                 <a href="https://docs.aicr.ai/">GPU guide</a>
@@ -282,6 +320,32 @@
       
     </div>
     <aside class="side">
+      <div class="card links legend">
+        <h2>States</h2>
+        <ul>
+          
+          <li>
+            <span class="state operational">Operational</span>
+            <span class="meaning">A user can do the normal work of that service</span>
+          </li>
+          
+          <li>
+            <span class="state degraded">Degraded</span>
+            <span class="meaning">A user can still do some of that work, with reduced capacity or impaired behavior</span>
+          </li>
+          
+          <li>
+            <span class="state down">Down</span>
+            <span class="meaning">A user cannot do that work</span>
+          </li>
+          
+          <li>
+            <span class="state maintenance">Maintenance</span>
+            <span class="meaning">The service is inside a published maintenance window</span>
+          </li>
+          
+        </ul>
+      </div>
       <div class="card links">
         <h2>Quick links</h2>
         <a href="https://docs.aicr.ai/">Documentation</a>
