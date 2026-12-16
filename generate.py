@@ -153,27 +153,23 @@ def main():
     for service in services:
         state = "maintenance" if service["id"] in active_ids else service["state"]
         link = service.get("link") or {}
-        if state == "operational":
-            link_label = link.get("label", "Documentation")
-            link_href = link.get("href", "https://docs.aicr.ai/")
-            link_kind = "external"
-        elif state == "maintenance":
-            link_label = "Maintenance details"
-            link_href = ""
+        doc_label = link.get("label", "Documentation")
+        doc_href = link.get("href", "https://docs.aicr.ai/")
+        if state == "maintenance":
             link_kind = "maintenance"
-        else:
-            link_label = "Incident details"
-            link_href = ""
+        elif state in ("degraded", "down"):
             link_kind = "incident"
+        else:
+            link_kind = "external"
         rows.append({
             "name": service["name"],
             "summary": service.get("summary", ""),
             "state": state,
             "state_label": STATE_LABELS.get(state, state),
             "state_meaning": STATE_MEANINGS.get(state, ""),
-            "link_label": link_label,
-            "link_href": link_href,
             "link_kind": link_kind,
+            "doc_label": doc_label,
+            "doc_href": doc_href,
         })
 
     worst = max(rows, key=lambda row: STATE_RANK.get(row["state"], 0))["state"]
@@ -270,6 +266,15 @@ def main():
             "meta": meta,
             "label": "Resolved",
         })
+
+    if incident_view is None:
+        for row in rows:
+            if row["link_kind"] == "incident":
+                row["link_kind"] = "external"
+    if not maintenance_schedule:
+        for row in rows:
+            if row["link_kind"] == "maintenance":
+                row["link_kind"] = "external"
 
     links = data.get("links") or {}
     env = Environment(loader=FileSystemLoader(base), autoescape=True)

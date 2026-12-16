@@ -83,6 +83,7 @@
     th:first-child { border-radius: 12px 0 0 0; }
     th:last-child { border-radius: 0 12px 0 0; }
     td { padding: 0.95rem 1.1rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .where { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
     .name { font-weight: 650; }
     .summary { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
     .state { font-weight: 700; }
@@ -216,14 +217,13 @@
               <td class="state {{ service.state }}">
                 <span class="status-tip" tabindex="0" data-meaning="{{ service.state_meaning }}" title="{{ service.state_meaning }}">{{ service.state_label }}</span>
               </td>
-              <td>
+              <td class="where">
                 {% if service.link_kind == "incident" %}
-                <button type="button" class="as-link" data-open-dialog="update-dialog">{{ service.link_label }}</button>
+                <button type="button" class="as-link" data-open-dialog="update-dialog">Incident details</button>
                 {% elif service.link_kind == "maintenance" %}
-                <button type="button" class="as-link" data-open-dialog="maintenance-dialog">{{ service.link_label }}</button>
-                {% else %}
-                <a href="{{ service.link_href }}">{{ service.link_label }}</a>
+                <button type="button" class="as-link" data-open-dialog="maintenance-dialog">Maintenance details</button>
                 {% endif %}
+                <a href="{{ service.doc_href }}">{{ service.doc_label }}</a>
               </td>
             </tr>
             {% endfor %}
